@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Annette Karweck — Form des Augenblicks</title>
+<meta content="Annette Karweck — Freie Künstlerin. Malerei, Skulptur und materialbasierte Untersuchungen zwischen Leinwand und Ton." name="description"/>
+<script crossorigin="" src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+	tailwind.config = {
+		darkMode: "class",
+		theme: {
+			extend: {
+				colors: {
+					ink: "#151c27",
+					paper: "#f9f9ff",
+					muted: "#5a4138",
+					brand: "#EA580C",
+					primary: "#a33900",
+					border: "#e2bfb2",
+					surface: "#f0f3ff",
+					"on-primary": "#ffffff"
+				},
+				spacing: {
+					gutter: "32px",
+					"section-gap": "120px"
+				},
+				maxWidth: {
+					container: "1440px"
+				},
+				fontFamily: {
+					"body-md": ["Geist", "sans-serif"],
+					"body-lg": ["Geist", "sans-serif"],
+					"label-mono": ["JetBrains Mono", "monospace"],
+					"display-xl": ["Geist", "sans-serif"],
+					"display-lg": ["Geist", "sans-serif"],
+					"display-mobile": ["Geist", "sans-serif"],
+					"headline-md": ["Geist", "sans-serif"]
+				},
+				fontSize: {
+					"body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+					"body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+					"label-mono": ["12px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "500" }],
+					"display-xl": ["96px", { lineHeight: "0.9", letterSpacing: "-0.03em", fontWeight: "800" }],
+					"display-lg": ["64px", { lineHeight: "0.92", letterSpacing: "-0.02em", fontWeight: "800" }],
+					"display-mobile": ["40px", { lineHeight: "0.95", letterSpacing: "-0.02em", fontWeight: "800" }],
+					"headline-md": ["28px", { lineHeight: "1.15", letterSpacing: "-0.01em", fontWeight: "600" }]
+				}
+			}
+		}
+	}
+</script>
+<style>
+	.material-symbols-outlined { font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+
+	/* Reveal Mask — pure CSS */
+	.mask-container { overflow: hidden; }
+	.mask-content { display: block; transform: translateY(100%); transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+	.loaded .mask-content { transform: translateY(0); }
+	.delay-100 { transition-delay: 100ms; }
+	.delay-200 { transition-delay: 200ms; }
+	.delay-300 { transition-delay: 300ms; }
+
+	/* Auralis Underline */
+	.auralis-underline { position: relative; display: inline-block; z-index: 1; }
+	.auralis-underline::after { content: ""; position: absolute; left: 0; bottom: 2px; width: 100%; height: 4px; background-color: #EA580C; z-index: -1; transition: height 0.2s ease; }
+	.auralis-underline:hover::after { height: 100%; }
+
+	/* Ghost Button */
+	.ghost-button { position: relative; overflow: hidden; transition: color 0.3s ease; }
+	.ghost-button::before { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 0; background-color: #EA580C; z-index: -1; transition: height 0.3s ease; }
+	.ghost-button:hover { color: #ffffff !important; border-color: #EA580C !important; }
+	.ghost-button:hover::before { height: 100%; }
+
+	/* Mobile menu */
+	#mobile-menu { transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+	#mobile-menu.open { transform: translateX(0); }
+</style>
+</head>
+<body class="text-ink bg-paper antialiased loaded min-h-screen flex flex-col selection:bg-brand selection:text-white">
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-paper/80 backdrop-blur-md">
+	<div class="flex justify-between items-center px-8 py-6 max-w-container mx-auto">
+		<a class="font-headline-md text-headline-md font-bold text-ink tracking-tighter hover:opacity-70 transition-all duration-200" href="index.html">Annette Karweck</a>
+		<div class="hidden md:flex items-center space-x-8">
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-primary font-bold border-b-2 border-primary transition-colors duration-300" href="index.html">Work</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-primary transition-colors duration-300" href="malerei.html">Malerei</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-primary transition-colors duration-300" href="skulpturen.html">Skulpturen</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-primary transition-colors duration-300" href="process.html">Process</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-primary transition-colors duration-300" href="archiv.html">Archives</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-primary transition-colors duration-300" href="kontakt.html">Contact</a>
+		</div>
+		<a class="hidden md:inline-block px-6 py-2 border-2 border-ink font-label-mono text-label-mono uppercase ghost-button" href="kontakt.html">Inquire</a>
+		<button aria-label="Menu öffnen" class="md:hidden text-ink" id="mobile-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+	</div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="fixed top-0 right-0 bottom-0 w-full sm:w-96 bg-paper z-[60] md:hidden flex flex-col p-8" id="mobile-menu">
+	<button aria-label="Menu schließen" class="self-end text-ink" id="mobile-menu-close"><span class="material-symbols-outlined">close</span></button>
+	<div class="flex flex-col gap-6 mt-12">
+		<a class="font-headline-md text-headline-md text-primary" href="index.html">Work</a>
+		<a class="font-headline-md text-headline-md text-ink" href="malerei.html">Malerei</a>
+		<a class="font-headline-md text-headline-md text-ink" href="skulpturen.html">Skulpturen</a>
+		<a class="font-headline-md text-headline-md text-ink" href="process.html">Process</a>
+		<a class="font-headline-md text-headline-md text-ink" href="archiv.html">Archives</a>
+		<a class="font-headline-md text-headline-md text-ink" href="kontakt.html">Contact</a>
+	</div>
+</div>
+
+<!-- Main Content -->
+<main class="flex-grow pt-[120px] pb-section-gap px-8 max-w-container mx-auto w-full">
+
+	<!-- Hero Section -->
+	<section class="grid grid-cols-4 md:grid-cols-12 gap-gutter items-center">
+		<div class="col-span-4 md:col-span-6 md:col-start-1 overflow-hidden group md:h-[600px]">
+			<img alt="Atelier von Annette Karweck mit Skulptur und großformatigem Gemälde" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[10s] ease-out origin-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzwsL2k-EnHnNiQFRuSpQZF1Cha8ZFdk0yGKdXAYWTWp5aDmQp8Cr7F2NyCD7VwbN3JBuW8RKa0_otqBAX_-WARXIjI8gdi90CGmnX8NaeJ_9wjslJ7OlG_qeYZNEOP6dlvtqXPi9IGsu7wfrE24Udnt0BpreCYW8EIHalFUG_zVPIfGhcWkVnurwHYAStOqCW4BZX8GO29A63_xeU5OLF6psK3wy23EDz4G_aD5ixRD5RnFZ_d9BcGrTZHhxy6hh1hmQ9C6Czb48"/>
+		</div>
+		<div class="col-span-4 md:col-span-6 md:col-start-6 relative z-10 md:-ml-20">
+			<h1 class="font-display-xl text-display-mobile md:text-display-xl text-ink uppercase flex flex-col">
+				<span class="mask-container block"><span class="mask-content block">Annette</span></span>
+				<span class="mask-container block"><span class="mask-content block delay-100">Karweck</span></span>
+			</h1>
+			<h2 class="font-headline-md text-headline-md mt-6 text-muted max-w-md">
+				<span class="mask-container block"><span class="mask-content block delay-200">Form des</span></span>
+				<span class="mask-container block"><span class="mask-content block delay-300">Augenblicks</span></span>
+			</h2>
+			<div class="mt-12 flex items-center space-x-4 mask-container">
+				<span class="mask-content delay-200 font-label-mono text-label-mono uppercase tracking-widest text-muted flex items-center">
+					Scroll
+					<span class="w-12 h-px bg-muted ml-4 block"></span>
+				</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Intro Section -->
+	<section class="mt-section-gap grid grid-cols-4 md:grid-cols-12 gap-gutter">
+		<div class="col-span-4 md:col-span-3 md:col-start-2">
+			<p class="font-label-mono text-label-mono uppercase text-muted tracking-widest border-t-2 border-primary pt-4 w-12">01</p>
+			<h3 class="font-headline-md text-headline-md mt-4 text-ink">Materiality</h3>
+		</div>
+		<div class="col-span-4 md:col-span-7 mt-8 md:mt-0">
+			<p class="font-body-lg text-body-lg text-muted md:columns-2 gap-gutter">
+				Freie Kunst zwischen <span class="auralis-underline text-ink font-bold">Leinwand und Ton</span>. Die Arbeit manifestiert sich an der Schnittstelle von fluider Malerei und starrer Skulptur. Jedes Werk ist ein Dialog mit dem Material, eine Untersuchung von Textur, Raum und Licht. Die warmen, erdigen Töne der Keramik treffen auf die kühle Präzision architektonischer Leinwände. Dieser Ansatz fordert die traditionellen Grenzen der Disziplinen heraus und schafft eine neue visuelle Sprache, die gleichermaßen archaisch und zeitgenössisch wirkt. Die Handschrift bleibt dabei immer reduziert, beinahe brutalistisch in ihrer Direktheit.
+			</p>
+		</div>
+	</section>
+
+	<!-- Featured Works -->
+	<section class="mt-section-gap grid grid-cols-4 md:grid-cols-12 gap-gutter">
+		<div class="col-span-4 md:col-span-12 mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+			<h2 class="font-display-lg text-display-mobile md:text-display-lg text-ink uppercase tracking-tighter">Selected Works</h2>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-brand transition-colors flex items-center gap-2" href="malerei.html">
+				Alle Werke ansehen <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+			</a>
+		</div>
+
+		<!-- Large Focus Piece -->
+		<a class="col-span-4 md:col-span-8 bg-surface p-6 flex flex-col justify-end relative overflow-hidden group min-h-[400px] md:min-h-[500px]" href="malerei.html">
+			<div class="absolute inset-0 z-0">
+				<img alt="Großformatiges abstraktes Gemälde mit kräftigen Pinselstrichen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[8s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw39Tf6RDv-n2yPW9uBlXH1Ny-8lhkF6DDBg8mp5k-Lz8WLiZc_GsxHbfjzDze6jNwmeV48_IwsKS_DXLoWl_IzhL4hH7kjljR6Xbm7xUqaru-lFlqGoVplX1U3lpQB6zGA1It6vnyotTOvi_nYvZ42x3RhkWjKLUgjUDr5bdokFugW_HtFCajU46DTj7g8kPNoUEaJ0lzSHZzf6MF_WCMRNIUwcoYCazBYgD6epldp9E0MGy7r0IlaHnvPp3A7rE8qWW1c85zCRY"/>
+			</div>
+			<div class="relative z-10 bg-paper/90 backdrop-blur-sm p-6 w-full md:w-2/3 border-l-4 border-primary">
+				<h4 class="font-headline-md text-headline-md text-ink">Study in Ash &amp; Chalk</h4>
+				<p class="font-label-mono text-label-mono text-muted mt-2 uppercase">Mixed Media on Canvas, 2023</p>
+			</div>
+		</a>
+
+		<!-- Smaller Context Piece -->
+		<a class="col-span-4 md:col-span-4 bg-surface relative overflow-hidden group min-h-[400px] md:min-h-[500px]" href="skulpturen.html">
+			<div class="absolute inset-0 z-0">
+				<img alt="Detail einer organischen Tonskulptur auf weißem Untergrund" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[8s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0u1cFVygpq7nWBWQBHiAPduoF2slAa26Fuxb_lAakow4yi4PIrIHS1HoNehdSAfovM5PGYi--ePgP40WEECMrS7MYk9LPaD3697NHdgMtGXe36e0kx5TUFHU6afZyWbOAus5OLjtot_7s6kRbZl-UCeejkjfhqFeklvGyxfJIZKIxxhOidGyLpU4KQFgHW0AVo1nXdbCjtArEp0rwPZw96ImM-5oSqTxMk88BVTYC0lM9Hb_mpd0Y0qdjChUMtsLd297-tZASaRw"/>
+			</div>
+			<div class="absolute bottom-0 left-0 right-0 z-10 p-6 bg-gradient-to-t from-black/60 to-transparent">
+				<h4 class="font-headline-md text-headline-md text-white">Vessel Study III</h4>
+				<p class="font-label-mono text-label-mono text-white/80 mt-1 uppercase">Ceramic, 2024</p>
+			</div>
+		</a>
+	</section>
+
+	<!-- CTA Block -->
+	<section class="mt-section-gap grid grid-cols-4 md:grid-cols-12 gap-gutter items-center">
+		<div class="col-span-4 md:col-span-7 md:col-start-2">
+			<p class="font-label-mono text-label-mono uppercase text-muted tracking-widest border-t-2 border-primary pt-4 w-12">02</p>
+			<h3 class="font-display-lg text-display-mobile md:text-display-lg text-ink mt-6 uppercase">
+				Atelier <span class="auralis-underline">Besuch</span>
+			</h3>
+			<p class="font-body-lg text-body-lg text-muted mt-6 max-w-xl">
+				Termine im Leipziger Atelier auf Anfrage. Ankäufe, Ausstellungen und Kooperationsanfragen werden persönlich beantwortet.
+			</p>
+			<a class="inline-block mt-8 px-8 py-4 border-2 border-ink font-label-mono text-label-mono uppercase tracking-widest ghost-button" href="kontakt.html">
+				Anfrage senden
+			</a>
+		</div>
+	</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="w-full px-8 py-section-padding bg-paper mt-auto border-t border-border">
+	<div class="max-w-container mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+		<div class="relative">
+			<div class="absolute -top-10 left-0 font-display-lg text-display-lg font-bold text-paper opacity-10 pointer-events-none uppercase whitespace-nowrap hidden md:block">
+				Annette Karweck
+			</div>
+			<p class="font-body-md text-body-md text-primary relative z-10 max-w-sm">
+				&copy; 2024 Annette Karweck. Atelier Leipzig.
+			</p>
+			<div class="mt-4 flex gap-4 text-muted">
+				<a class="font-label-mono text-label-mono uppercase tracking-widest hover:text-brand transition-colors" href="#">Impressum</a>
+				<a class="font-label-mono text-label-mono uppercase tracking-widest hover:text-brand transition-colors" href="#">Datenschutz</a>
+			</div>
+		</div>
+		<div class="flex flex-col space-y-4 md:items-end">
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-brand transition-all duration-500 hover:tracking-[0.2em]" href="#">Instagram</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-brand transition-all duration-500 hover:tracking-[0.2em]" href="#">Behance</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-brand transition-all duration-500 hover:tracking-[0.2em]" href="#">LinkedIn</a>
+			<a class="font-label-mono text-label-mono uppercase tracking-widest text-muted hover:text-brand transition-all duration-500 hover:tracking-[0.2em]" href="mailto:studio@annettekarweck.de">Email</a>
+		</div>
+	</div>
+</footer>
+
+<script>
+	const btn=document.getElementById('mobile-menu-btn'),close=document.getElementById('mobile-menu-close'),menu=document.getElementById('mobile-menu');
+	btn?.addEventListener('click',()=>menu.classList.add('open'));
+	close?.addEventListener('click',()=>menu.classList.remove('open'));
+</script>
+
+</body>
+</html>
